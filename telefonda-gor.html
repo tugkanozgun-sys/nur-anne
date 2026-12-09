@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur Anne · telefonda nasıl görünür</title>
+<!-- Bilgisayarda inceleme sayfası: program iki iPhone çerçevesinde, solda açık, sağda koyu mod. İçleri gerçek program, dokunulabilir. -->
+<style>
+@font-face{font-family:"Nunito";src:url("yazi/Nunito.ttf") format("truetype");font-weight:200 1000}
+body{margin:0;background:#EFE4D2;font:700 15px/1.4 "Nunito",system-ui,sans-serif;color:#3A2B22}
+.ust{text-align:center;padding:22px 16px 8px}
+.ust h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.4px}
+.ust p{margin:6px auto 0;color:#6B5A4D;max-width:640px;font-weight:600}
+.ust a{color:#B5452A;font-weight:900}
+.sekmeler{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.sekmeler button{border:0;background:#FFFBF4;border-radius:999px;padding:7px 14px;font:800 14px "Nunito",system-ui;cursor:pointer;box-shadow:0 2px 6px rgba(74,52,39,.12);color:#3A2B22}
+.sekmeler button:hover{background:#F6C453}
+.telefonlar{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:18px 16px 40px}
+.tel{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tel>b{font-size:15px;font-weight:900}
+.kasa{position:relative;width:390px;height:844px;border-radius:56px;background:#1A1411;padding:12px;box-shadow:0 30px 60px -20px rgba(58,43,34,.5),inset 0 0 0 2px #4A3A30}
+.ekran{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#FBF4E8}
+.kasa.koyu .ekran{background:#1B1612}
+iframe{border:0;width:100%;height:100%;display:block}
+.ada{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:3;pointer-events:none}
+.durum{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;font:800 16px "Nunito",system-ui;z-index:2;pointer-events:none;color:#1A1411}
+.kasa.koyu .durum{color:#F5EADA}
+.cizgi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#1A1411;z-index:3;pointer-events:none;opacity:.85}
+.kasa.koyu .cizgi{background:#F5EADA}
+@media (max-width:460px){.kasa{transform:scale(.85);transform-origin:top center;margin-bottom:-120px}}
+</style>
+</head>
+<body>
+<div class="ust">
+  <h1>Nur Anne · telefonda nasıl görünür</h1>
+  <p>İki ekran da gerçek program: dokunabilir, yazabilirsin. Solda krem, sağda koyu mod. Bilgisayar düzeni için <a href="index.html">programı tam ekran aç</a>.</p>
+  <div class="sekmeler">
+    <button data-t="menu">🍲 Menü</button><button data-t="siparis">📋 Sipariş</button><button data-t="mutfak">👩‍🍳 Mutfak</button><button data-t="para">💰 Para</button><button data-t="ekip">💬 Ekip</button>
+  </div>
+</div>
+<div class="telefonlar">
+  <div class="tel"><div class="kasa"><div class="ekran"><div class="durum"><span>9:41</span><span>●●● ▮</span></div><div class="ada"></div><iframe id="t1" title="Açık mod" src="index.html?ben=batuhan&tema=acik&cerceve=1#siparis"></iframe><div class="cizgi"></div></div></div><b>Krem (açık)</b></div>
+  <div class="tel"><div class="kasa koyu"><div class="ekran"><div class="durum"><span>9:41</span><span>●●● ▮</span></div><div class="ada"></div><iframe id="t2" title="Koyu mod" src="index.html?ben=batuhan&tema=koyu&cerceve=1#siparis"></iframe><div class="cizgi"></div></div></div><b>Koyu</b></div>
+</div>
+<script>
+  /* Üstteki düğmeler iki telefonda da aynı sekmeyi açar */
+  const ac=t=>['t1','t2'].forEach(id=>{const f=document.getElementById(id);f.src=f.src.replace(/#.*$/,'')+'#'+t;});
+  document.querySelectorAll('.sekmeler button').forEach(b=>b.onclick=()=>ac(b.dataset.t));
+  const ilk=new URLSearchParams(location.search).get('t');if(ilk)ac(ilk); /* telefonda-gor.html?t=mutfak */
+</script>
+</body>
+</html>
