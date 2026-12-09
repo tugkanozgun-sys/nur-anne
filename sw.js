@@ -1,7 +1,7 @@
 /* Program dosyalarını telefona kaydeder; internet yokken de açılır.
    Bir dosya değişince SURUM'u bir artır: telefonlar yeni sürümü bir sonraki açılışta alır. */
-const SURUM = 'nur-anne-3';
-const DOSYALAR = ['./', 'index.html', 'stil.css', 'uygulama.js', 'veri/yemekler.js', 'veri/rehber.js',
+const SURUM = 'nur-anne-5';
+const DOSYALAR = ['./', 'index.html', 'stil.css', 'uygulama.js', 'veri/yemekler.js', 'veri/rehber.js', 'veri/sohbet-ayar.js', 'kutuphane/supabase.js',
   'manifest.webmanifest', 'yazi/Nunito.ttf', 'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
